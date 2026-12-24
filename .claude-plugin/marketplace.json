@@ -1,16 +1,16 @@
 {
-  "name": "agent-daily-workflow",
+  "name": "kovylo",
   "owner": {
     "name": "Artemon-line"
   },
   "metadata": {
-    "description": "Agent Skills for daily developer workflow — dashboards, standups, and notes sync backed by deterministic gather scripts."
+    "description": "Ковило — Agent Skills for AI coding agents: daily workflow dashboards, standups, notes sync, and park/resume handoffs."
   },
   "plugins": [
     {
-      "name": "start-my-day",
+      "name": "kovylo",
       "source": "./",
-      "description": "Morning dashboard, standup status, end-of-day notes sync, and weekly rollups over local git, gh/glab, and live Jira."
+      "description": "Agent Skills collection: start-my-day (morning dashboard, standup, end-of-day sync, weekly rollup) and handoff (park, pick up, list parked)."
     }
   ]
 }

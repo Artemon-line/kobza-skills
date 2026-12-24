@@ -1,7 +1,7 @@
 {
-  "name": "start-my-day",
-  "version": "1.1.0",
-  "description": "Morning dashboard, standup status, end-of-day notes sync, and weekly rollups over local git, gh/glab, and live Jira.",
+  "name": "kovylo",
+  "version": "1.2.0",
+  "description": "Agent Skills collection: start-my-day (morning dashboard, standup, end-of-day sync, weekly rollup) and handoff (park, pick up, list parked).",
   "author": {
     "name": "Artemon-line"
   }

@@ -1,4 +1,4 @@
-# Contributing to agent-daily-workflow
+# Contributing to kovylo
 
 Thank you for contributing! This repository provides reusable, portable
 [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) for daily

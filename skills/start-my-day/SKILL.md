@@ -106,6 +106,6 @@ Run bash command:
 
 ## Companion: Park / Pick Up Flows
 
-Parking progress (`HANDOFF.md`) and resuming work by ticket key are provided by the separate **handoff** skill:
+Parking progress (`HANDOFF.md`) and resuming work by ticket key are provided by the **handoff** skill (bundled in this collection, `skills/handoff/`):
 - "park", "hand off", "save progress" → write a `HANDOFF.md` snapshot in the current repo
 - "pick up TICKET", "resume TICKET", "continue TICKET" → locate the workdir and restore context

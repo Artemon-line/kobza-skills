@@ -4,7 +4,8 @@ Fast, token-efficient workspace gatherer for an agent-assisted daily workflow.
 Extracts live context from Git repos, GitHub/GitLab, and optional HANDOFF.md files.
 
 Paths and personal exclusions are configured via config.toml (see
-config.example.toml); defaults assume ~/code and ~/code/daily-notes.
+config.example.toml); code_dir defaults to ~/code, and notes_dir is
+optional — notes flows degrade gracefully until configured.
 """
 
 import os
@@ -18,20 +19,28 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Dict, List, Set, Any
 
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-_CONFIG_PATH = os.path.join(_SCRIPT_DIR, 'config.toml')
+_REPO_DIR = os.path.dirname(_SCRIPT_DIR)
+# config.toml may live in the repo root (next to config.example.toml) or in scripts/
+_CONFIG_PATHS = [
+    os.path.join(_REPO_DIR, 'config.toml'),
+    os.path.join(_SCRIPT_DIR, 'config.toml'),
+]
 
 
 def _load_config() -> Dict[str, Any]:
-    try:
-        with open(_CONFIG_PATH, 'rb') as f:
-            return tomllib.load(f)
-    except FileNotFoundError:
-        return {}
+    for path in _CONFIG_PATHS:
+        try:
+            with open(path, 'rb') as f:
+                return tomllib.load(f)
+        except FileNotFoundError:
+            continue
+    return {}
 
 
 _CFG = _load_config()
 CODE_DIR = os.path.expanduser(_CFG.get('code_dir', '~/code'))
-NOTES_DIR = os.path.expanduser(_CFG.get('notes_dir', '~/code/daily-notes'))
+_notes_dir = _CFG.get('notes_dir')
+NOTES_DIR = os.path.expanduser(_notes_dir) if _notes_dir else None
 IGNORED_GITHUB_REPOS = set(_CFG.get('ignored_github_repos', []))
 JIRA_BASE_URL = (_CFG.get('jira_base_url') or '').rstrip('/')
 
@@ -266,7 +275,7 @@ def scan_handoffs(days: int = 7) -> Dict[str, Any]:
     tickets = set()
 
     for root, dirs, files in os.walk(CODE_DIR):
-        if 'HANDOFF.md' in files and os.path.realpath(root) != os.path.realpath(NOTES_DIR) and '.git' not in root:
+        if 'HANDOFF.md' in files and '.git' not in root and (not NOTES_DIR or os.path.realpath(root) != os.path.realpath(NOTES_DIR)):
             fpath = os.path.join(root, 'HANDOFF.md')
             try:
                 mtime = datetime.datetime.fromtimestamp(os.path.getmtime(fpath))
@@ -296,6 +305,8 @@ def scan_handoffs(days: int = 7) -> Dict[str, Any]:
     }
 
 def get_daily_notes_slice(days: int = 7) -> str:
+    if not NOTES_DIR:
+        return "notes_dir not configured — copy config.example.toml to config.toml and set notes_dir."
     month_dt = datetime.datetime.now()
     month = month_dt.strftime('%Y-%m')
     notes_file = os.path.join(NOTES_DIR, f"{month}.md")
@@ -508,31 +519,34 @@ def run_weekly_summary():
             print(f"  • OPEN MR: {mr}")
 
     print("\n--- 3. WEEKLY NOTES EXCERPT ---")
-    month_file = os.path.join(NOTES_DIR, f"{today.strftime('%Y-%m')}.md")
-    if os.path.exists(month_file):
-        try:
-            content = open(month_file, encoding='utf-8').read()
-            # Extract sections for this week starting Monday or recent 7 days
-            week_lines = []
-            capturing = False
-            for line in content.splitlines():
-                if line.startswith('## '):
-                    date_str = line.replace('## ', '').strip()
-                    if date_str >= m_str or date_str >= (today - datetime.timedelta(days=7)).strftime('%Y-%m-%d'):
-                        capturing = True
-                    else:
-                        capturing = False
-                if capturing:
-                    week_lines.append(line)
-                    for t in TICKET_REGEX.findall(line):
-                        all_tickets.add(t)
-            if week_lines:
-                print("\n".join(week_lines[:40]).strip())
-            else:
-                lines = content.splitlines()
-                print("\n".join(lines[-25:]).strip())
-        except Exception as e:
-            print(f"Error reading monthly notes: {e}")
+    if not NOTES_DIR:
+        print("notes_dir not configured — copy config.example.toml to config.toml and set notes_dir.")
+    else:
+        month_file = os.path.join(NOTES_DIR, f"{today.strftime('%Y-%m')}.md")
+        if os.path.exists(month_file):
+            try:
+                content = open(month_file, encoding='utf-8').read()
+                # Extract sections for this week starting Monday or recent 7 days
+                week_lines = []
+                capturing = False
+                for line in content.splitlines():
+                    if line.startswith('## '):
+                        date_str = line.replace('## ', '').strip()
+                        if date_str >= m_str or date_str >= (today - datetime.timedelta(days=7)).strftime('%Y-%m-%d'):
+                            capturing = True
+                        else:
+                            capturing = False
+                    if capturing:
+                        week_lines.append(line)
+                        for t in TICKET_REGEX.findall(line):
+                            all_tickets.add(t)
+                if week_lines:
+                    print("\n".join(week_lines[:40]).strip())
+                else:
+                    lines = content.splitlines()
+                    print("\n".join(lines[-25:]).strip())
+            except Exception as e:
+                print(f"Error reading monthly notes: {e}")
 
     cleaned_tickets = clean_tickets(all_tickets)
     print("\n--- 4. ACTIVE JIRA TICKET KEYS FOR WEEKLY ROLLUP ---")

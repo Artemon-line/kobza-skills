@@ -95,7 +95,7 @@ Run bash command:
 ```
 
 ### Step 2: Structure & Append Daily Notes
-1. Create or read `<notes_dir>/YYYY-MM.md` (e.g. `2026-10.md`) — `notes_dir` comes from `config.toml`.
+1. Create or read `<notes_dir>/YYYY-MM.md` (e.g. `2026-10.md`) — `notes_dir` comes from `config.toml` (required for this flow; configure it if the gather output shows it unset).
 2. Format today's entry under `## YYYY-MM-DD`:
    - Group work by Jira Ticket / Feature area.
    - Include commit messages, PR links, and repository directory paths.

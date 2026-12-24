@@ -1,11 +1,13 @@
-# Copy this file to config.toml (gitignored) next to the scripts/ directory
-# and adjust the values for your environment.
+# Copy this file to config.toml (gitignored) — either here in the repo root
+# or inside scripts/ — and adjust the values for your environment.
 
 # Root directory scanned recursively for git repositories.
 code_dir = "~/code"
 
 # Directory holding your monthly notes files (YYYY-MM.md) and global HANDOFF.md.
-notes_dir = "~/code/daily-notes"
+# Optional — without it, the notes-related gather sections print a setup hint
+# instead of a notes excerpt.
+# notes_dir = "~/notes"
 
 # GitHub repositories to exclude from dashboards and summaries
 # (e.g. personal/weekend projects). Matches repo name or owner/name.

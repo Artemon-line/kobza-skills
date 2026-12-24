@@ -35,12 +35,12 @@ Then edit `config.toml` for your environment.
 
 ## Configuration
 
-`config.toml` (gitignored) next to `scripts/` — see `config.example.toml`:
+`config.toml` (gitignored) — in the repo root (next to `config.example.toml`) or inside `scripts/`. See `config.example.toml`:
 
 | Key | Default | Purpose |
 |---|---|---|
 | `code_dir` | `~/code` | Root scanned recursively for git repos |
-| `notes_dir` | `~/code/daily-notes` | Where monthly `YYYY-MM.md` notes live |
+| `notes_dir` | *(unset)* | Where monthly `YYYY-MM.md` notes live. Optional — notes flows skip gracefully with a setup hint until set |
 | `ignored_github_repos` | `[]` | Repos excluded from dashboards/summaries |
 | `jira_base_url` | *(unset)* | Printed by scripts so the agent builds plain Jira links |
 

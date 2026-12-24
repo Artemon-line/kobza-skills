@@ -88,7 +88,10 @@ def get_git_authors(repo: str) -> List[str]:
     return authors
 
 def scan_git_activity(repos: List[str], days: int = 7, today_only: bool = False) -> Dict[str, Any]:
-    since_date = datetime.datetime.now().strftime('%Y-%m-%d') if today_only else (datetime.datetime.now() - datetime.timedelta(days=days)).strftime('%Y-%m-%d')
+    # Explicit midnight suffix: git >=2.56 fills a bare --since=YYYY-MM-DD with
+    # the *current* time-of-day, which silently drops same-day commits.
+    since_base = datetime.datetime.now() if today_only else (datetime.datetime.now() - datetime.timedelta(days=days))
+    since_date = since_base.strftime('%Y-%m-%d') + ' 00:00:00'
     active_repos = []
     commits_today = []
     all_tickets = set()
@@ -176,6 +179,9 @@ def scan_github_activity() -> Dict[str, Any]:
         reviews_requested = [pr for pr in json.loads(out)
                              if pr.get('repository', {}).get('name') not in IGNORED_GITHUB_REPOS
                              and pr.get('repository', {}).get('nameWithOwner') not in IGNORED_GITHUB_REPOS]
+        for pr in reviews_requested:
+            for t in TICKET_REGEX.findall(pr.get('title', '')):
+                tickets.add(t)
     except Exception:
         pass
 
@@ -614,8 +620,9 @@ def run_find_ticket(ticket: str):
     except Exception:
         pass
 
-if __name__ == '__main__':
-    mode = sys.argv[1] if len(sys.argv) > 1 else 'start-my-day'
+def main(argv: List[str] = None) -> None:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    mode = argv[0] if argv else 'start-my-day'
     if mode == 'start-my-day':
         run_start_my_day()
     elif mode == 'current-status':
@@ -625,8 +632,12 @@ if __name__ == '__main__':
     elif mode == 'weekly-summary':
         run_weekly_summary()
     elif mode == 'find-ticket':
-        ticket_arg = sys.argv[2] if len(sys.argv) > 2 else ''
+        ticket_arg = argv[1] if len(argv) > 1 else ''
         run_find_ticket(ticket_arg)
     else:
         print(f"Unknown mode: {mode}")
         sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

@@ -7,9 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Pytest suite (`tests/`) covering the start-my-day Python core and its bash wrappers: pure helpers (`clean_tickets`, ticket regex, config loading), git/handoff/notes scanning against real throwaway repos, mocked `gh`/`glab` activity scans (including a regression test for `ignored_github_repos` applying to review requests and assigned issues), CLI dispatch, and wrapper argv/shellcheck checks. New `tests` job in CI; no network or local `config.toml` required.
+
+### Fixed
+- `gather_core.py`: `git log --since=` now uses an explicit `00:00:00` midnight — git ≥2.56 fills a bare `YYYY-MM-DD` with the current time-of-day, silently dropping same-day commits from the "Done for now" flow and shaving hours off the multi-day windows.
+- `gather_core.py`: review-requested PR titles now contribute ticket keys to the Jira JQL set, matching the behaviour already applied to open/merged PRs and assigned issues.
+
 ### Changed
 - **Consolidated**: the former `handoff` standalone repo is merged into this collection (full git history preserved) — `skills/handoff/` now lives alongside `skills/start-my-day/`, with cross-references rewritten as relative links.
 - Repo renamed `agent-daily-workflow` → `kobza-skills` (Кобза — the kobzars' lute; skills are its strings). Briefly named `kovylo` mid-day, renamed again to avoid collision with kovelo.ai (an unrelated AI-gateway company).
+- `gather_core.py`: CLI dispatch extracted into a testable `main(argv)`; `if __name__ == '__main__'` block now just calls it (no behaviour change).
 
 ## [handoff 1.1.0] - 2026-12-24 (absorbed)
 

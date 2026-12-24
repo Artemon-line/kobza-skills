@@ -1,0 +1,6 @@
+# Personal configuration — never commit your real config
+config.toml
+
+# Python
+__pycache__/
+*.pyc

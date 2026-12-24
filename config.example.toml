@@ -1,0 +1,17 @@
+# Copy this file to config.toml (gitignored) next to the scripts/ directory
+# and adjust the values for your environment.
+
+# Root directory scanned recursively for git repositories.
+code_dir = "~/code"
+
+# Directory holding your monthly notes files (YYYY-MM.md) and global HANDOFF.md.
+notes_dir = "~/code/daily-notes"
+
+# GitHub repositories to exclude from dashboards and summaries
+# (e.g. personal/weekend projects). Matches repo name or owner/name.
+# ignored_github_repos = ["my-personal-project", "myuser/my-personal-project"]
+ignored_github_repos = []
+
+# Your Jira instance base URL, printed by the gather scripts so the agent
+# can construct plain-text links like <jira_base_url>/browse/KEY-123.
+# jira_base_url = "https://your-org.atlassian.net"

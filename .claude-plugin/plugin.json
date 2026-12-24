@@ -1,0 +1,8 @@
+{
+  "name": "start-my-day",
+  "version": "1.1.0",
+  "description": "Morning dashboard, standup status, end-of-day notes sync, and weekly rollups over local git, gh/glab, and live Jira.",
+  "author": {
+    "name": "Artemon-line"
+  }
+}

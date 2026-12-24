@@ -1,14 +1,14 @@
 {
-  "name": "kovylo",
+  "name": "kobza-skills",
   "owner": {
     "name": "Artemon-line"
   },
   "metadata": {
-    "description": "Ковило — Agent Skills for AI coding agents: daily workflow dashboards, standups, notes sync, and park/resume handoffs."
+    "description": "Кобза — Agent Skills for AI coding agents: daily workflow dashboards, standups, notes sync, and park/resume handoffs."
   },
   "plugins": [
     {
-      "name": "kovylo",
+      "name": "kobza-skills",
       "source": "./",
       "description": "Agent Skills collection: start-my-day (morning dashboard, standup, end-of-day sync, weekly rollup) and handoff (park, pick up, list parked)."
     }

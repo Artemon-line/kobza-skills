@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Consolidated**: the former `handoff` standalone repo is merged into this collection (full git history preserved) — `skills/handoff/` now lives alongside `skills/start-my-day/`, with cross-references rewritten as relative links.
-- Repo renamed `agent-daily-workflow` → `kovylo` (Ковило — feathergrass of the Ukrainian steppe).
+- Repo renamed `agent-daily-workflow` → `kobza-skills` (Кобза — the kobzars' lute; skills are its strings). Briefly named `kovylo` mid-day, renamed again to avoid collision with kovelo.ai (an unrelated AI-gateway company).
 
 ## [handoff 1.1.0] - 2026-12-24 (absorbed)
 

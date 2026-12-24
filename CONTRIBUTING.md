@@ -1,4 +1,4 @@
-# Contributing to kovylo
+# Contributing to kobza-skills
 
 Thank you for contributing! This repository provides reusable, portable
 [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) for daily

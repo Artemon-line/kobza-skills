@@ -1,8 +1,8 @@
-# kovylo
+# kobza-skills
 
-[![lint](https://github.com/Artemon-line/kovylo/actions/workflows/lint.yml/badge.svg)](https://github.com/Artemon-line/kovylo/actions/workflows/lint.yml)
+[![lint](https://github.com/Artemon-line/kobza-skills/actions/workflows/lint.yml/badge.svg)](https://github.com/Artemon-line/kobza-skills/actions/workflows/lint.yml)
 
-> **Ковило** (*kovylo*) — feathergrass of the Ukrainian steppe, bending with every wind and always rising back. A collection of Agent Skills that do the same for your daily workflow.
+> **Кобза** (*kobza*) — the lute of the Ukrainian kobzars, the wandering bards who carried the dumas from town to town. Every skill in this repo is a string on that kobza; your daily workflow is the song.
 
 A collection of reusable [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills). Each skill is a self-contained folder under `skills/` that any AI agent (Claude Code, opencode, Gemini CLI, etc.) can load.
 
@@ -35,20 +35,20 @@ skills/<skill-name>/
 This repo ships a Claude Code marketplace manifest (`.claude-plugin/`), so it installs as a plugin — no cloning, no symlinks, and every skill in the repo comes with it. In a Claude Code session:
 
 ```
-/plugin marketplace add https://github.com/Artemon-line/kovylo
-/plugin install kovylo@kovylo
+/plugin marketplace add https://github.com/Artemon-line/kobza-skills
+/plugin install kobza-skills@kobza-skills
 ```
 
-Update later with `/plugin update kovylo@kovylo`.
+Update later with `/plugin update kobza-skills@kobza-skills`.
 
 ### Personal install (symlink)
 
 Alternatively, symlink (or copy) a single skill folder into your personal skills directory:
 
 ```bash
-git clone https://github.com/Artemon-line/kovylo.git
-ln -s "$PWD/kovylo/skills/start-my-day" ~/.claude/skills/start-my-day
-ln -s "$PWD/kovylo/skills/handoff"      ~/.claude/skills/handoff
+git clone https://github.com/Artemon-line/kobza-skills.git
+ln -s "$PWD/kobza-skills/skills/start-my-day" ~/.claude/skills/start-my-day
+ln -s "$PWD/kobza-skills/skills/handoff"      ~/.claude/skills/handoff
 ```
 
 Claude Code discovers them on next start; invoke by name or let them auto-trigger from their descriptions.

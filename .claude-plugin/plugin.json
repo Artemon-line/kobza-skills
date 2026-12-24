@@ -1,5 +1,5 @@
 {
-  "name": "kovylo",
+  "name": "kobza-skills",
   "version": "1.2.0",
   "description": "Agent Skills collection: start-my-day (morning dashboard, standup, end-of-day sync, weekly rollup) and handoff (park, pick up, list parked).",
   "author": {

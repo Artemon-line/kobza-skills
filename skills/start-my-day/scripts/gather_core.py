@@ -173,14 +173,18 @@ def scan_github_activity() -> Dict[str, Any]:
     # 3. Review requests
     try:
         out = subprocess.check_output(['gh', 'search', 'prs', '--review-requested', '@me', '--state', 'open', '--limit', '5', '--json', 'repository,number,title,url,updatedAt'], stderr=subprocess.DEVNULL, text=True)
-        reviews_requested = json.loads(out)
+        reviews_requested = [pr for pr in json.loads(out)
+                             if pr.get('repository', {}).get('name') not in IGNORED_GITHUB_REPOS
+                             and pr.get('repository', {}).get('nameWithOwner') not in IGNORED_GITHUB_REPOS]
     except Exception:
         pass
 
     # 4. Assigned issues
     try:
         out = subprocess.check_output(['gh', 'search', 'issues', '--assignee', '@me', '--state', 'open', '--limit', '5', '--json', 'repository,number,title,url,updatedAt'], stderr=subprocess.DEVNULL, text=True)
-        assigned_issues = json.loads(out)
+        assigned_issues = [iss for iss in json.loads(out)
+                           if iss.get('repository', {}).get('name') not in IGNORED_GITHUB_REPOS
+                           and iss.get('repository', {}).get('nameWithOwner') not in IGNORED_GITHUB_REPOS]
         for iss in assigned_issues:
             for t in TICKET_REGEX.findall(iss.get('title', '')):
                 tickets.add(t)

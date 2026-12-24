@@ -9,7 +9,7 @@ Generic park/resume toolset for AI coding agents. Captures work-in-progress stat
 
 ## 1. Park Flow ("park", "hand off", "save progress")
 
-1. In the current repository or feature directory, save/update `HANDOFF.md` with:
+1. In the current repo or feature directory, save/update `HANDOFF.md` with:
    - `Updated: YYYY-MM-DD`
    - `Branch: <current branch>`
    - `Status: <one-line summary>`
@@ -22,6 +22,7 @@ Guidelines:
 - Get the branch with `git branch --show-current`; summarize `Done`/`Next` from the session's actual work, not generic filler.
 - Keep `Status` to one line — it is what future dashboards will display.
 - If a `HANDOFF.md` already exists, update it in place rather than creating a duplicate.
+- Full field-by-field format reference: [references/handoff-format.md](references/handoff-format.md).
 
 ## 2. Pick Up Flow ("pick up TICKET", "continue TICKET", "resume TICKET")
 

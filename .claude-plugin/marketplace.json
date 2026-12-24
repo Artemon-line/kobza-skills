@@ -1,0 +1,16 @@
+{
+  "name": "handoff",
+  "owner": {
+    "name": "Artemon-line"
+  },
+  "metadata": {
+    "description": "Agent Skills for parking and resuming work — HANDOFF.md snapshots, ticket-key workspace location, parked-work listing."
+  },
+  "plugins": [
+    {
+      "name": "handoff",
+      "source": "./",
+      "description": "Park work into HANDOFF.md, resume by ticket key, list parked work."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "handoff",
+  "version": "1.1.0",
+  "description": "Park work into HANDOFF.md, resume by ticket key, list parked work.",
+  "author": {
+    "name": "Artemon-line"
+  }
+}

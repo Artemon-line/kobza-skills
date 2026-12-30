@@ -23,6 +23,7 @@ Guidelines:
 - Keep `Status` to one line — it is what future dashboards will display.
 - If a `HANDOFF.md` already exists, update it in place rather than creating a duplicate.
 - Full field-by-field format reference: [references/handoff-format.md](references/handoff-format.md).
+- Optional memory-hub layering (hub as pointer/index, never a replacement): [references/memory-hub-interop.md](references/memory-hub-interop.md).
 
 ## 2. Pick Up Flow ("pick up TICKET", "continue TICKET", "resume TICKET")
 

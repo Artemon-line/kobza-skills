@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Pytest suite (`tests/`) covering the start-my-day Python core and its bash wrappers: pure helpers (`clean_tickets`, ticket regex, config loading), git/handoff/notes scanning against real throwaway repos, mocked `gh`/`glab` activity scans (including a regression test for `ignored_github_repos` applying to review requests and assigned issues), CLI dispatch, and wrapper argv/shellcheck checks. New `tests` job in CI; no network or local `config.toml` required.
+- Pull request template (`.github/PULL_REQUEST_TEMPLATE.md`): What / Why / Details / Checks structure (modeled on PR #12) plus the CONTRIBUTING.md pre-flight checklist (skillsaw lint, sign-off, gitignored config).
 
 ### Fixed
 - `gather_core.py`: `git log --since=` now uses an explicit `00:00:00` midnight — git ≥2.56 fills a bare `YYYY-MM-DD` with the current time-of-day, silently dropping same-day commits from the "Done for now" flow and shaving hours off the multi-day windows.

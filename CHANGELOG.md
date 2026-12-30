@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `skills/handoff`: optional reference `references/memory-hub-interop.md` — layering the handoff skill on a memory/knowledge hub (MCP) as a pointer/index on top of `HANDOFF.md`, with anti-drift rule and graceful degradation; core park/resume flows unchanged, all steps skipped when no hub is configured. Linked from `SKILL.md`.
 - Pytest suite (`tests/`) covering the start-my-day Python core and its bash wrappers: pure helpers (`clean_tickets`, ticket regex, config loading), git/handoff/notes scanning against real throwaway repos, mocked `gh`/`glab` activity scans (including a regression test for `ignored_github_repos` applying to review requests and assigned issues), CLI dispatch, and wrapper argv/shellcheck checks. New `tests` job in CI; no network or local `config.toml` required.
 
 ### Fixed
